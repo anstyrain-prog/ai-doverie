@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI-ДОВЕРИЕ - Платформа управленческой повестки</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+          'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background-color: #f9fafb;
+        color: #111827;
+      }
+      
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+      
+      .header {
+        background: white;
+        border-bottom: 1px solid #e5e7eb;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+      }
+      
+      .header-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 4rem;
+      }
+      
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      
+      .logo-icon {
+        width: 2.5rem;
+        height: 2.5rem;
+        background: #2563eb;
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+      
+      .logo-text h1 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: #111827;
+      }
+      
+      .logo-text p {
+        font-size: 0.875rem;
+        color: #6b7280;
+      }
+      
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      
+      .user-details {
+        font-size: 0.875rem;
+        color: #6b7280;
+      }
+      
+      .user-name {
+        color: #111827;
+        font-weight: 500;
+      }
+      
+      .municipality {
+        color: #2563eb;
+      }
+      
+      .logout-btn {
+        padding: 0.5rem 1rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.375rem;
+        background: white;
+        color: #374151;
+        cursor: pointer;
+        font-size: 0.875rem;
+        transition: background-color 0.2s;
+      }
+      
+      .logout-btn:hover {
+        background: #f9fafb;
+      }
+      
+      .main {
+        padding: 2rem 0;
+      }
+      
+      .login-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+      
+      .login-card {
+        width: 100%;
+        max-width: 28rem;
+        background: white;
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+      }
+      
+      .login-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      
+      .login-logo {
+        width: 4rem;
+        height: 4rem;
+        background: #2563eb;
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        color: white;
+        font-size: 2rem;
+        font-weight: bold;
+      }
+      
+      .login-title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+      }
+      
+      .login-subtitle {
+        color: #6b7280;
+      }
+      
+      .form-group {
+        margin-bottom: 1rem;
+      }
+      
+      .form-label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #374151;
+        margin-bottom: 0.25rem;
+      }
+      
+      .form-input {
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.375rem;
+        font-size: 0.875rem;
+        transition: border-color 0.2s;
+      }
+      
+      .form-input:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+      
+      .password-container {
+        position: relative;
+      }
+      
+      .password-toggle {
+        position: absolute;
+        right: 0.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #6b7280;
+        cursor: pointer;
+        padding: 0.25rem;
+      }
+      
+      .btn {
+        width: 100%;
+        padding: 0.75rem;
+        border: none;
+        border-radius: 0.375rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+      
+      .btn-primary {
+        background: #2563eb;
+        color: white;
+      }
+      
+      .btn-primary:hover {
+        background: #1d4ed8;
+      }
+      
+      .btn-primary:disabled {
+        background: #9ca3af;
+        cursor: not-allowed;
+      }
+      
+      .error-message {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #dc2626;
+        padding: 0.75rem;
+        border-radius: 0.375rem;
+        margin-bottom: 1rem;
+        font-size: 0.875rem;
+      }
+      
+      .demo-accounts {
+        background: white;
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        padding: 1.5rem;
+        margin-top: 1.5rem;
+      }
+      
+      .demo-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+      
+      .demo-subtitle {
+        font-size: 0.75rem;
+        color: #6b7280;
+        margin-bottom: 0.75rem;
+      }
+      
+      .demo-account {
+        width: 100%;
+        text-align: left;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.375rem;
+        background: white;
+        cursor: pointer;
+        margin-bottom: 0.5rem;
+        transition: background-color 0.2s;
+      }
+      
+      .demo-account:hover {
+        background: #f9fafb;
+      }
+      
+      .demo-account-content {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.875rem;
+      }
+      
+      .demo-account-name {
+        font-weight: 500;
+      }
+      
+      .demo-account-login {
+        color: #6b7280;
+      }
+      
+      .welcome-section {
+        text-align: center;
+        padding: 3rem 0;
+      }
+      
+      .welcome-icon {
+        width: 6rem;
+        height: 6rem;
+        background: #dbeafe;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 3rem;
+        color: #2563eb;
+      }
+      
+      .welcome-title {
+        font-size: 1.875rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+      }
+      
+      .welcome-description {
+        font-size: 1.125rem;
+        color: #6b7280;
+        margin-bottom: 2rem;
+        max-width: 32rem;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+        gap: 1.5rem;
+        max-width: 64rem;
+        margin: 0 auto;
+      }
+      
+      .feature-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      
+      .feature-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 12px -1px rgba(0, 0, 0, 0.15);
+      }
+      
+      .feature-icon {
+        width: 2rem;
+        height: 2rem;
+        margin: 0 auto 1rem;
+        font-size: 2rem;
+      }
+      
+      .feature-icon.analytics { color: #2563eb; }
+      .feature-icon.upload { color: #059669; }
+      .feature-icon.ai { color: #7c3aed; }
+      
+      .feature-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+      
+      .feature-description {
+        color: #6b7280;
+        font-size: 0.875rem;
+      }
+      
+      .footer {
+        background: white;
+        border-top: 1px solid #e5e7eb;
+        margin-top: 3rem;
+      }
+      
+      .footer-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.5rem 0;
+        font-size: 0.875rem;
+        color: #6b7280;
+      }
+      
+      .loading {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        flex-direction: column;
+      }
+      
+      .spinner {
+        width: 4rem;
+        height: 4rem;
+        background: #2563eb;
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+        animation: pulse 2s infinite;
+        color: white;
+        font-size: 2rem;
+        font-weight: bold;
+      }
+      
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+      }
+      
+      .hidden {
+        display: none;
+      }
+      
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          height: auto;
+          padding: 1rem 0;
+          gap: 1rem;
+        }
+        
+        .features-grid {
+          grid-template-columns: 1fr;
+        }
+        
+        .footer-content {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+      }
+    
+      .badge { display:inline-block; padding:0.25rem 0.5rem; border-radius:0.375rem; background:#f3f4f6; color:#111827; font-size:0.75rem; border:1px solid #e5e7eb; }
+      .badge.ok { background:#ecfdf5; color:#065f46; border-color:#a7f3d0; }
+      .badge.err { background:#fef2f2; color:#991b1b; border-color:#fecaca; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div class="loading">
+        <div class="spinner">🛡️</div>
+        <div>Загрузка AI-ДОВЕРИЕ...</div>
+      </div>
+    </div>
+
+    <script>
+      // Состояние приложения
+      let currentUser = null;
+      let authToken = null;
+
+      // Демо-аккаунты
+      const demoAccounts = [
+        { username: 'admin', password: 'admin123', label: 'Администратор' },
+        { username: 'user_ramenskoe', password: 'password123', label: 'Раменское' },
+        { username: 'user_bronnitsy', password: 'password123', label: 'Бронницы' },
+        { username: 'user_zhukovsky', password: 'password123', label: 'Жуковский' },
+        { username: 'user_lyubertsy', password: 'password123', label: 'Люберцы' }
+      ];
+
+      // Функция для отображения страницы входа
+      function showLoginPage() {
+        const app = document.getElementById('app');
+        app.innerHTML = `
+          <div class="login-container">
+            <div style="width: 100%; max-width: 28rem;">
+              <div class="login-card">
+                <div class="login-header">
+                  <div class="login-logo">🛡️</div>
+                  <h1 class="login-title">AI-ДОВЕРИЕ</h1>
+                  <p class="login-subtitle">Платформа управленческой повестки</p>
+                </div>
+
+                <form id="loginForm">
+                  <div class="form-group">
+                    <label class="form-label">Логин</label>
+                    <input
+                      id="username"
+                      type="text"
+                      class="form-input"
+                      placeholder="Введите логин"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label">Пароль</label>
+                    <div class="password-container">
+                      <input
+                        id="password"
+                        type="password"
+                        class="form-input"
+                        placeholder="Введите пароль"
+                        required
+                      />
+                      <button type="button" class="password-toggle" onclick="togglePassword()">
+                        👁️
+                      </button>
+                    </div>
+                  </div>
+
+                  <div id="errorMessage" class="error-message hidden"></div>
+
+                  <button type="submit" class="btn btn-primary" id="loginBtn">
+                    Войти
+                  </button>
+                </form>
+              </div>
+
+              <div class="demo-accounts">
+                <h3 class="demo-title">Демо-аккаунты</h3>
+                <p class="demo-subtitle">
+                  Нажмите на аккаунт для быстрого заполнения формы
+                </p>
+                <div id="demoAccountsList"></div>
+              </div>
+
+              <div style="text-align: center; margin-top: 1.5rem; font-size: 0.75rem; color: #6b7280;">
+                <p>© 2024 AI-ДОВЕРИЕ. Платформа управленческой повестки.</p>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Отображение демо-аккаунтов
+        const demoList = document.getElementById('demoAccountsList');
+        demoAccounts.forEach(account => {
+          const button = document.createElement('button');
+          button.className = 'demo-account';
+          button.innerHTML = `
+            <div class="demo-account-content">
+              <span class="demo-account-name">${account.label}</span>
+              <span class="demo-account-login">${account.username}</span>
+            </div>
+          `;
+          button.addEventListener('click', () => fillDemoCredentials(account.username, account.password));
+          demoList.appendChild(button);
+        });
+
+        // Обработчик формы входа
+        document.getElementById('loginForm').addEventListener('submit', handleLogin);
+      }
+
+      // Функция для отображения главной страницы
+      function showMainPage() {
+        const app = document.getElementById('app');
+        app.innerHTML = `
+          <header class="header">
+            <div class="container">
+              <div class="header-content">
+                <div class="logo">
+                  <div class="logo-icon">🛡️</div>
+                  <div class="logo-text">
+                    <h1>AI-ДОВЕРИЕ</h1>
+                    <p>Платформа управленческой повестки</p>
+                  </div>
+                </div>
+                <div class="user-info">
+                  <div class="user-details">
+                    <span class="user-name">${currentUser.full_name || currentUser.username}</span>
+                    ${currentUser.municipality ? `<span class="municipality">(${currentUser.municipality.name})</span>` : ''}
+                  </div>
+                  <button class="logout-btn" id="logoutBtn">
+                    Выйти
+                  </button>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <main class="main">
+            <div class="container">
+              <div class="welcome-section">
+                <div class="welcome-icon">🧠</div>
+                <h2 class="welcome-title">
+                  Добро пожаловать в AI-ДОВЕРИЕ
+                </h2>
+                <p class="welcome-description">
+                  Платформа управленческой повестки для автоматизации анализа общественного фона 
+                  и формирования индивидуальных планов действий
+                </p>
+                
+                <div class="features-grid">
+                  <div class="feature-card" id="analyticsCard">
+                    <div class="feature-icon analytics">📊</div>
+                    <h3 class="feature-title">Аналитический дашборд</h3>
+                    <p class="feature-description">
+                      Обзор обращений жителей и их анализ с помощью ИИ
+                    </p>
+                  </div>
+                  
+                  <div class="feature-card" id="uploadCard">
+                    <div class="feature-icon upload">📤</div>
+                    <h3 class="feature-title">Загрузка файлов</h3>
+                    <p class="feature-description">
+                      Автоматическая обработка Excel, PDF и Word документов
+                    </p>
+                  </div>
+                  
+                  <div class="feature-card" id="aiCard">
+                    <div class="feature-icon ai">🧠</div>
+                    <h3 class="feature-title">Планы действий</h3>
+                    <p class="feature-description">
+                      Генерация планов для заместителей главы по направлениям
+                    </p>
+                  </div>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                  <p style="font-size: 0.875rem; color: #6b7280;">
+                    Полная функциональность будет доступна после интеграции с React компонентами
+                  </p>
+                </div>
+              </div>
+            </div>
+          </main>
+
+          <footer class="footer">
+            <div class="container">
+              <div class="footer-content">
+                <div>© 2024 AI-ДОВЕРИЕ. Платформа управленческой повестки.</div>
+                <div>Powered by AI & Machine Learning</div>
+              </div>
+            </div>
+          </footer>
+        `;
+
+        // Добавляем обработчики событий для кнопок
+        document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+        document.getElementById('analyticsCard').addEventListener('click', () => showFeature('analytics'));
+        document.getElementById('uploadCard').addEventListener('click', () => showFeature('upload'));
+        document.getElementById('aiCard').addEventListener('click', () => showFeature('ai'));
+      }
+
+      // Функция для показа функций (заглушка)
+      function showFeature(feature) {
+        const featureNames = {
+          'analytics': 'Аналитический дашборд',
+          'upload': 'Загрузка файлов',
+          'ai': 'Планы действий'
+        };
+        
+        alert(`Функция "${featureNames[feature]}" будет доступна в следующих версиях приложения.`);
+      }
+
+      // Функция для заполнения демо-данных
+      function fillDemoCredentials(username, password) {
+        document.getElementById('username').value = username;
+        document.getElementById('password').value = password;
+      }
+
+      // Функция для переключения видимости пароля
+      function togglePassword() {
+        const passwordInput = document.getElementById('password');
+        const toggleBtn = document.querySelector('.password-toggle');
+        
+        if (passwordInput.type === 'password') {
+          passwordInput.type = 'text';
+          toggleBtn.textContent = '🙈';
+        } else {
+          passwordInput.type = 'password';
+          toggleBtn.textContent = '👁️';
+        }
+      }
+
+      // Функция для обработки входа
+      async function handleLogin(e) {
+        e.preventDefault();
+        
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        const loginBtn = document.getElementById('loginBtn');
+        const errorDiv = document.getElementById('errorMessage');
+        
+        loginBtn.textContent = 'Вход...';
+        loginBtn.disabled = true;
+        errorDiv.classList.add('hidden');
+
+        try {
+          const response = await fetch('/api/auth/login', { credentials: 'same-origin',
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ username, password }),
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            authToken = data.token;
+            localStorage.setItem('auth_token', authToken);
+            
+            const userResponse = await fetch('/api/auth/me', { credentials: 'same-origin',
+              headers: {
+                'Authorization': `Bearer ${authToken}`,
+              },
+            });
+
+            if (userResponse.ok) {
+              currentUser = await userResponse.json();
+              showMainPage();
+            } else {
+              throw new Error('Ошибка при получении данных пользователя');
+            }
+          } else {
+            errorDiv.textContent = data.message || 'Ошибка входа в систему';
+            errorDiv.classList.remove('hidden');
+          }
+        } catch (error) {
+          console.error('Ошибка при входе:', error);
+          errorDiv.textContent = 'Ошибка подключения к серверу';
+          errorDiv.classList.remove('hidden');
+        } finally {
+          loginBtn.textContent = 'Войти';
+          loginBtn.disabled = false;
+        }
+      }
+
+      // Функция для выхода
+      function handleLogout() {
+        localStorage.removeItem('auth_token');
+        currentUser = null;
+        authToken = null;
+        showLoginPage();
+      }
+
+      // Инициализация приложения
+      async function initApp() {
+        const savedToken = localStorage.getItem('auth_token');
+        
+        if (savedToken) {
+          try {
+            const response = await fetch('/api/auth/me', { credentials: 'same-origin',
+              headers: {
+                'Authorization': `Bearer ${savedToken}`,
+              },
+            });
+
+            if (response.ok) {
+              currentUser = await response.json();
+              authToken = savedToken;
+              showMainPage();
+              return;
+            } else {
+              localStorage.removeItem('auth_token');
+            }
+          } catch (error) {
+            console.error('Ошибка при проверке токена:', error);
+            localStorage.removeItem('auth_token');
+          }
+        }
+        
+        showLoginPage();
+      }
+
+      // Запуск приложения
+      document.addEventListener('DOMContentLoaded', initApp);
+
+// === API autodiscovery ===
+let API_BASE = window.AI_DOVERIE_API_BASE || null;
+
+async function detectApiBase() {
+  const badge = document.getElementById('apiStatusBadge');
+  const candidates = [];
+  if (API_BASE) candidates.push(API_BASE);
+  candidates.push('/api');
+  try {
+    const loc = window.location;
+    candidates.push(`${loc.origin}/api`);
+  } catch(e){}
+
+  for (const base of candidates) {
+    try {
+      const url = (base.endsWith('/')) ? base.slice(0,-1) : base;
+      const resp = await fetch(`${url}/appeals/municipalities`, { credentials: 'same-origin', headers: { ...(authHeaders()) }});
+      const ct = resp.headers.get('content-type') || '';
+      if (ct.includes('application/json')) {
+        API_BASE = url;
+        if (badge) { badge.textContent = `API: ${API_BASE}`; badge.classList.remove('err'); badge.classList.add('ok'); }
+        return API_BASE;
+      } else {
+        const text = await resp.text();
+        console.warn('Probe returned non-JSON at', url, text.slice(0,140));
+      }
+    } catch (e) {
+      console.warn('API probe failed for', base, e);
+    }
+  }
+  if (badge) { badge.textContent = 'API: не найден'; badge.classList.add('err'); }
+  throw new Error('Не удалось определить адрес API. Задайте window.AI_DOVERIE_API_BASE = \"https://<host>/api\".');
+}
+
+// Override apiGet/apiPost to use API_BASE discovered at runtime
+async function apiGet(path) {
+  if (!API_BASE) await detectApiBase();
+  const full = path.startsWith('http') ? path : `${API_BASE}${path}`;
+  return fetchJSON(full, { headers: authHeaders() });
+}
+async function apiPost(path, body, opts = {}) {
+  if (!API_BASE) await detectApiBase();
+  const full = path.startsWith('http') ? path : `${API_BASE}${path}`;
+  return fetchJSON(full, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...authHeaders(), ...(opts.headers||{}) },
+    body: JSON.stringify(body || {}),
+  });
+}
+
+
+    </script>
+  </body>
+</html>
+
